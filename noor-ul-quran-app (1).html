@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>نور القرآن</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --g1:#052912;
+  --g2:#0b3d1e;
+  --g3:#145a30;
+  --g4:#1e8449;
+  --gold:#d4a843;
+  --gold2:#f0c96a;
+  --cream:#fdf6e3;
+  --white:#ffffff;
+  --radius:18px;
+}
+
+body{
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  font-family:'Amiri',serif;
+}
+
+/* Phone shell */
+.phone{
+  width:390px;
+  height:844px;
+  background:var(--g1);
+  border-radius:44px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 0 0 10px #111, 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(20,90,48,0.3);
+}
+
+/* Status bar */
+.status{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 24px 6px;
+  font-size:12px;color:rgba(255,255,255,0.7);
+  position:absolute;top:0;left:0;right:0;z-index:50;
+}
+
+/* ── SCREENS ── */
+.screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transition:opacity 0.4s, transform 0.4s;
+}
+.screen.hidden{opacity:0;pointer-events:none;transform:translateY(30px);}
+
+/* ══ SPLASH ══ */
+#splash{
+  background:linear-gradient(160deg, var(--g1) 0%, var(--g2) 50%, #0a2e18 100%);
+  justify-content:center;align-items:center;gap:0;
+}
+.splash-geo{
+  position:absolute;inset:0;overflow:hidden;opacity:0.18;
+}
+.splash-geo svg{width:100%;height:100%;}
+
+.splash-logo{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+}
+.logo-ring{
+  width:110px;height:110px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(212,168,67,0.08);
+  box-shadow:0 0 40px rgba(212,168,67,0.2);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(212,168,67,0.2);}50%{box-shadow:0 0 55px rgba(212,168,67,0.45);}}
+.logo-ring span{font-size:52px;}
+
+.app-name-ar{
+  font-size:2.2rem;color:var(--white);font-weight:700;
+  text-shadow:0 2px 20px rgba(212,168,67,0.4);
+}
+.app-name-en{font-size:0.85rem;color:var(--gold);letter-spacing:0.18em;margin-top:-6px;}
+
+.bismillah-splash{
+  font-size:1.05rem;color:var(--gold2);
+  margin-top:10px;opacity:0.85;
+}
+
+.splash-btn{
+  margin-top:50px;
+  padding:14px 50px;
+  background:linear-gradient(135deg, var(--g4), var(--g3));
+  border:1px solid rgba(212,168,67,0.4);
+  border-radius:50px;
+  color:var(--white);font-size:1rem;font-family:'Amiri',serif;
+  cursor:pointer;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.splash-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.4);}
+
+/* ══ HOME ══ */
+#home{background:var(--g1);}
+
+.home-header{
+  background:linear-gradient(180deg,var(--g2),var(--g1));
+  padding:48px 24px 24px;
+  position:relative;overflow:hidden;
+}
+.home-header::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.greeting{font-size:0.8rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:4px;}
+.home-title{font-size:1.9rem;color:var(--white);font-weight:700;}
+.home-sub{font-size:0.82rem;color:rgba(255,255,255,0.45);margin-top:2px;}
+
+/* Daily Ayat card */
+.ayat-card{
+  margin:20px 18px 0;
+  background:linear-gradient(135deg,rgba(30,132,73,0.35),rgba(20,90,48,0.5));
+  border:1px solid rgba(212,168,67,0.3);
+  border-radius:var(--radius);
+  padding:20px;
+}
+.ayat-label{font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:10px;}
+.ayat-text{font-size:1.15rem;color:var(--white);line-height:1.9;text-align:center;}
+.ayat-ref{font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center;margin-top:8px;}
+
+/* Section title */
+.sec-title{
+  padding:22px 20px 10px;
+  font-size:1rem;color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+}
+.sec-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(212,168,67,0.4),transparent);
+}
+
+/* Sipara list */
+.sipara-list{
+  flex:1;overflow-y:auto;padding:0 18px 100px;
+  scrollbar-width:none;
+}
+.sipara-list::-webkit-scrollbar{display:none;}
+
+.sipara-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.sipara-item:hover{
+  background:rgba(30,132,73,0.2);
+  border-color:rgba(212,168,67,0.35);
+  transform:translateX(-3px);
+}
+.sipara-num{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(212,168,67,0.12);
+  border:1.5px solid rgba(212,168,67,0.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;color:var(--gold2);font-weight:700;
+  flex-shrink:0;
+}
+.sipara-info{flex:1;}
+.sipara-ar{font-size:1.05rem;color:var(--white);line-height:1.4;}
+.sipara-ur{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:2px;}
+.sipara-arrow{color:rgba(255,255,255,0.25);font-size:0.9rem;}
+
+/* Bottom nav */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(5,41,18,0.95);
+  backdrop-filter:blur(10px);
+  border-top:1px solid rgba(212,168,67,0.2);
+  display:flex;justify-content:space-around;
+  padding:12px 0 28px;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;opacity:0.45;transition:opacity 0.2s;
+  font-size:0.65rem;color:var(--white);
+}
+.nav-item.active{opacity:1;color:var(--gold);}
+.nav-item span:first-child{font-size:20px;}
+
+/* ══ DETAIL SCREEN ══ */
+#detail{background:var(--g1);}
+
+.detail-header{
+  background:linear-gradient(180deg,var(--g2),var(--g1));
+  padding:50px 20px 22px;
+  display:flex;align-items:center;gap:14px;
+}
+.back-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.08);border:none;
+  color:var(--white);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.detail-title-wrap{flex:1;}
+.detail-ar{font-size:1.5rem;color:var(--white);}
+.detail-num{font-size:0.78rem;color:var(--gold);margin-top:2px;}
+
+.detail-meta{
+  display:flex;gap:10px;padding:16px 18px 0;
+}
+.meta-pill{
+  flex:1;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:12px;text-align:center;
+}
+.meta-pill .val{font-size:1rem;color:var(--white);}
+.meta-pill .lbl{font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:3px;}
+
+.detail-body{
+  flex:1;overflow-y:auto;padding:20px 18px 100px;
+  scrollbar-width:none;
+}
+.surah-block{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;padding:18px;margin-bottom:12px;
+}
+.surah-num-badge{
+  display:inline-block;background:rgba(212,168,67,0.15);
+  border:1px solid rgba(212,168,67,0.4);
+  border-radius:8px;padding:2px 10px;
+  font-size:0.7rem;color:var(--gold);margin-bottom:8px;
+}
+.surah-name-ar{font-size:1.2rem;color:var(--white);margin-bottom:4px;}
+.surah-name-en{font-size:0.75rem;color:rgba(255,255,255,0.4);}
+
+.read-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:calc(100% - 36px);
+  position:absolute;bottom:90px;left:18px;right:18px;
+  padding:15px;
+  background:linear-gradient(135deg,var(--g4),var(--g3));
+  border:1px solid rgba(212,168,67,0.3);
+  border-radius:50px;
+  color:var(--white);font-size:1rem;font-family:'Amiri',serif;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.read-btn:hover{transform:translateY(-2px);}
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- Status bar -->
+  <div class="status">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+
+  <!-- ══ SPLASH SCREEN ══ -->
+  <div class="screen" id="splash">
+    <div class="splash-geo">
+      <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="geo" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M40 0 L80 40 L40 80 L0 40Z" fill="none" stroke="#2e8b57" stroke-width="0.5"/>
+            <circle cx="40" cy="40" r="20" fill="none" stroke="#d4a843" stroke-width="0.4"/>
+            <line x1="0" y1="0" x2="80" y2="80" stroke="#2e8b57" stroke-width="0.2"/>
+            <line x1="80" y1="0" x2="0" y2="80" stroke="#2e8b57" stroke-width="0.2"/>
+          </pattern>
+        </defs>
+        <rect width="390" height="844" fill="url(#geo)"/>
+      </svg>
+    </div>
+    <div class="splash-logo">
+      <div class="logo-ring"><span>☪️</span></div>
+      <p class="app-name-ar">نور القرآن</p>
+      <p class="app-name-en">NOOR UL QURAN</p>
+      <p class="bismillah-splash">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <button class="splash-btn" onclick="showHome()">▶ شروع کریں</button>
+    </div>
+  </div>
+
+  <!-- ══ HOME SCREEN ══ -->
+  <div class="screen hidden" id="home">
+    <div class="home-header">
+      <p class="greeting">اَلسَّلامُ عَلَيْكُم</p>
+      <p class="home-title">نور القرآن</p>
+      <p class="home-sub">مکمل قرآن مجید — ۳۰ پارے</p>
+    </div>
+
+    <!-- Daily Ayat -->
+    <div class="ayat-card">
+      <p class="ayat-label">✨ آج کی آیت</p>
+      <p class="ayat-text">وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ</p>
+      <p class="ayat-ref">سورۃ الإسراء — آیت ۸۲</p>
+    </div>
+
+    <p class="sec-title">📖 تمام پارے</p>
+
+    <div class="sipara-list" id="siparaList"></div>
+
+    <div class="bottom-nav">
+      <div class="nav-item active">
+        <span>🏠</span><span>ہوم</span>
+      </div>
+      <div class="nav-item">
+        <span>🔖</span><span>بُک مارک</span>
+      </div>
+      <div class="nav-item">
+        <span>🔍</span><span>تلاش</span>
+      </div>
+      <div class="nav-item">
+        <span>⚙️</span><span>سیٹنگ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DETAIL SCREEN ══ -->
+  <div class="screen hidden" id="detail">
+    <div class="detail-header">
+      <button class="back-btn" onclick="showHome()">←</button>
+      <div class="detail-title-wrap">
+        <p class="detail-ar" id="dAr"></p>
+        <p class="detail-num" id="dNum"></p>
+      </div>
+    </div>
+
+    <div class="detail-meta">
+      <div class="meta-pill">
+        <div class="val" id="dSurah"></div>
+        <div class="lbl">شروع سورۃ</div>
+      </div>
+      <div class="meta-pill">
+        <div class="val" id="dAyat"></div>
+        <div class="lbl">آیات</div>
+      </div>
+      <div class="meta-pill">
+        <div class="val" id="dPages"></div>
+        <div class="lbl">صفحات</div>
+      </div>
+    </div>
+
+    <div class="detail-body" id="detailBody"></div>
+
+    <button class="read-btn" id="readBtn" onclick="openQuran()">
+      📖 قرآن.کام پر پڑھیں
+    </button>
+
+    <div class="bottom-nav">
+      <div class="nav-item active"><span>🏠</span><span>ہوم</span></div>
+      <div class="nav-item"><span>🔖</span><span>بُک مارک</span></div>
+      <div class="nav-item"><span>🔍</span><span>تلاش</span></div>
+      <div class="nav-item"><span>⚙️</span><span>سیٹنگ</span></div>
+    </div>
+  </div>
+
+</div><!-- /phone -->
+
+<script>
+const paras = [
+  {ar:"الم",       surah:"البقرة",    ayat:"141", pages:"21",  url:"https://quran.com/1",      surahs:[{n:1,ar:"الفاتحة",en:"Al-Fatiha"},{n:2,ar:"البقرة",en:"Al-Baqarah"}]},
+  {ar:"سَيَقُولُ", surah:"البقرة",    ayat:"111", pages:"20",  url:"https://quran.com/2/142",  surahs:[{n:2,ar:"البقرة",en:"Al-Baqarah (continued)"}]},
+  {ar:"تِلْكَ الرُّسُلُ",surah:"البقرة",ayat:"126",pages:"20",url:"https://quran.com/2/253",  surahs:[{n:2,ar:"البقرة",en:"Al-Baqarah"},{n:3,ar:"آل عمران",en:"Aal Imran"}]},
+  {ar:"لَنْ تَنَالُوا",surah:"آل عمران",ayat:"152",pages:"20",url:"https://quran.com/3/92",   surahs:[{n:3,ar:"آل عمران",en:"Aal Imran"},{n:4,ar:"النساء",en:"An-Nisa"}]},
+  {ar:"وَالْمُحْصَنَاتُ",surah:"النساء",ayat:"176",pages:"20",url:"https://quran.com/4/24",  surahs:[{n:4,ar:"النساء",en:"An-Nisa"},{n:5,ar:"المائدة",en:"Al-Ma'idah"}]},
+  {ar:"لَا يُحِبُّ",surah:"النساء",   ayat:"148", pages:"20",  url:"https://quran.com/4/148", surahs:[{n:4,ar:"النساء",en:"An-Nisa"},{n:5,ar:"المائدة",en:"Al-Ma'idah"},{n:6,ar:"الأنعام",en:"Al-An'am"}]},
+  {ar:"وَإِذَا سَمِعُوا",surah:"المائدة",ayat:"120",pages:"20",url:"https://quran.com/5/82", surahs:[{n:5,ar:"المائدة",en:"Al-Ma'idah"},{n:6,ar:"الأنعام",en:"Al-An'am"}]},
+  {ar:"وَلَوْ أَنَّنَا",surah:"الأنعام",ayat:"110",pages:"20",url:"https://quran.com/6/111", surahs:[{n:6,ar:"الأنعام",en:"Al-An'am"},{n:7,ar:"الأعراف",en:"Al-A'raf"}]},
+  {ar:"قَالَ الْمَلَأُ",surah:"الأعراف",ayat:"206",pages:"20",url:"https://quran.com/7/88", surahs:[{n:7,ar:"الأعراف",en:"Al-A'raf"},{n:8,ar:"الأنفال",en:"Al-Anfal"}]},
+  {ar:"وَاعْلَمُوا", surah:"الأنفال",  ayat:"75",  pages:"20",  url:"https://quran.com/8/41",  surahs:[{n:8,ar:"الأنفال",en:"Al-Anfal"},{n:9,ar:"التوبة",en:"At-Tawbah"}]},
+  {ar:"يَعْتَذِرُونَ",surah:"التوبة", ayat:"129", pages:"20",  url:"https://quran.com/9/94",  surahs:[{n:9,ar:"التوبة",en:"At-Tawbah"},{n:10,ar:"يونس",en:"Yunus"},{n:11,ar:"هود",en:"Hud"}]},
+  {ar:"وَمَا مِنْ", surah:"هود",       ayat:"123", pages:"20",  url:"https://quran.com/11/6",  surahs:[{n:11,ar:"هود",en:"Hud"},{n:12,ar:"يوسف",en:"Yusuf"}]},
+  {ar:"وَمَا أُبَرِّئُ",surah:"يوسف", ayat:"111", pages:"20",  url:"https://quran.com/12/53", surahs:[{n:12,ar:"يوسف",en:"Yusuf"},{n:13,ar:"الرعد",en:"Ar-Ra'd"},{n:14,ar:"إبراهيم",en:"Ibrahim"},{n:15,ar:"الحجر",en:"Al-Hijr"}]},
+  {ar:"رُبَمَا",   surah:"الحجر",      ayat:"99",  pages:"20",  url:"https://quran.com/15/1",  surahs:[{n:15,ar:"الحجر",en:"Al-Hijr"},{n:16,ar:"النحل",en:"An-Nahl"}]},
+  {ar:"سُبْحَانَ", surah:"الإسراء",   ayat:"111", pages:"20",  url:"https://quran.com/17/1",  surahs:[{n:17,ar:"الإسراء",en:"Al-Isra"},{n:18,ar:"الكهف",en:"Al-Kahf"}]},
+  {ar:"قَالَ أَلَمْ",surah:"الكهف",   ayat:"110", pages:"20",  url:"https://quran.com/18/75", surahs:[{n:18,ar:"الكهف",en:"Al-Kahf"},{n:19,ar:"مريم",en:"Maryam"},{n:20,ar:"طه",en:"Ta-Ha"}]},
+  {ar:"اقْتَرَبَ", surah:"الأنبياء",  ayat:"112", pages:"20",  url:"https://quran.com/21/1",  surahs:[{n:21,ar:"الأنبياء",en:"Al-Anbiya"},{n:22,ar:"الحج",en:"Al-Hajj"}]},
+  {ar:"قَدْ أَفْلَحَ",surah:"المؤمنون",ayat:"118",pages:"20", url:"https://quran.com/23/1",  surahs:[{n:23,ar:"المؤمنون",en:"Al-Mu'minun"},{n:24,ar:"النور",en:"An-Nur"},{n:25,ar:"الفرقان",en:"Al-Furqan"}]},
+  {ar:"وَقَالَ الَّذِينَ",surah:"الفرقان",ayat:"77",pages:"20",url:"https://quran.com/25/21",surahs:[{n:25,ar:"الفرقان",en:"Al-Furqan"},{n:26,ar:"الشعراء",en:"Ash-Shu'ara"},{n:27,ar:"النمل",en:"An-Naml"}]},
+  {ar:"أَمَّنْ خَلَقَ",surah:"النمل", ayat:"93",  pages:"20",  url:"https://quran.com/27/60", surahs:[{n:27,ar:"النمل",en:"An-Naml"},{n:28,ar:"القصص",en:"Al-Qasas"},{n:29,ar:"العنكبوت",en:"Al-'Ankabut"}]},
+  {ar:"اتْلُ مَا", surah:"العنكبوت",  ayat:"69",  pages:"20",  url:"https://quran.com/29/45", surahs:[{n:29,ar:"العنكبوت",en:"Al-'Ankabut"},{n:30,ar:"الروم",en:"Ar-Rum"},{n:31,ar:"لقمان",en:"Luqman"},{n:32,ar:"السجدة",en:"As-Sajdah"},{n:33,ar:"الأحزاب",en:"Al-Ahzab"}]},
+  {ar:"وَمَنْ يَقْنُتْ",surah:"الأحزاب",ayat:"73",pages:"20",url:"https://quran.com/33/31", surahs:[{n:33,ar:"الأحزاب",en:"Al-Ahzab"},{n:34,ar:"سبأ",en:"Saba'"},{n:35,ar:"فاطر",en:"Fatir"},{n:36,ar:"يس",en:"Ya-Sin"}]},
+  {ar:"وَمَا لِيَ",surah:"يس",         ayat:"83",  pages:"20",  url:"https://quran.com/36/22", surahs:[{n:36,ar:"يس",en:"Ya-Sin"},{n:37,ar:"الصافات",en:"As-Saffat"},{n:38,ar:"ص",en:"Sad"},{n:39,ar:"الزمر",en:"Az-Zumar"}]},
+  {ar:"فَمَنْ أَظْلَمُ",surah:"الزمر",ayat:"75",  pages:"20",  url:"https://quran.com/39/32", surahs:[{n:39,ar:"الزمر",en:"Az-Zumar"},{n:40,ar:"غافر",en:"Ghafir"},{n:41,ar:"فصلت",en:"Fussilat"}]},
+  {ar:"إِلَيْهِ يُرَدُّ",surah:"فصلت",ayat:"54", pages:"20",  url:"https://quran.com/41/46", surahs:[{n:41,ar:"فصلت",en:"Fussilat"},{n:42,ar:"الشورى",en:"Ash-Shura"},{n:43,ar:"الزخرف",en:"Az-Zukhruf"},{n:44,ar:"الدخان",en:"Ad-Dukhan"},{n:45,ar:"الجاثية",en:"Al-Jathiya"}]},
+  {ar:"حم",        surah:"الأحقاف",   ayat:"35",  pages:"20",  url:"https://quran.com/46/1",  surahs:[{n:46,ar:"الأحقاف",en:"Al-Ahqaf"},{n:47,ar:"محمد",en:"Muhammad"},{n:48,ar:"الفتح",en:"Al-Fath"},{n:49,ar:"الحجرات",en:"Al-Hujurat"},{n:50,ar:"ق",en:"Qaf"},{n:51,ar:"الذاريات",en:"Adh-Dhariyat"}]},
+  {ar:"قَالَ فَمَا",surah:"الذاريات", ayat:"60",  pages:"20",  url:"https://quran.com/51/31", surahs:[{n:51,ar:"الذاريات",en:"Adh-Dhariyat"},{n:52,ar:"الطور",en:"At-Tur"},{n:53,ar:"النجم",en:"An-Najm"},{n:54,ar:"القمر",en:"Al-Qamar"},{n:55,ar:"الرحمن",en:"Ar-Rahman"},{n:56,ar:"الواقعة",en:"Al-Waqi'ah"},{n:57,ar:"الحديد",en:"Al-Hadid"}]},
+  {ar:"قَدْ سَمِعَ",surah:"المجادلة", ayat:"22",  pages:"20",  url:"https://quran.com/58/1",  surahs:[{n:58,ar:"المجادلة",en:"Al-Mujadila"},{n:59,ar:"الحشر",en:"Al-Hashr"},{n:60,ar:"الممتحنة",en:"Al-Mumtahanah"},{n:61,ar:"الصف",en:"As-Saf"},{n:62,ar:"الجمعة",en:"Al-Jumu'ah"},{n:63,ar:"المنافقون",en:"Al-Munafiqun"},{n:64,ar:"التغابن",en:"At-Taghabun"},{n:65,ar:"الطلاق",en:"At-Talaq"},{n:66,ar:"التحريم",en:"At-Tahrim"}]},
+  {ar:"تَبَارَكَ", surah:"الملك",     ayat:"77",  pages:"20",  url:"https://quran.com/67/1",  surahs:[{n:67,ar:"الملك",en:"Al-Mulk"},{n:68,ar:"القلم",en:"Al-Qalam"},{n:69,ar:"الحاقة",en:"Al-Haqqah"},{n:70,ar:"المعارج",en:"Al-Ma'arij"},{n:71,ar:"نوح",en:"Nuh"},{n:72,ar:"الجن",en:"Al-Jinn"},{n:73,ar:"المزمل",en:"Al-Muzzammil"},{n:74,ar:"المدثر",en:"Al-Muddaththir"},{n:75,ar:"القيامة",en:"Al-Qiyamah"},{n:76,ar:"الإنسان",en:"Al-Insan"},{n:77,ar:"المرسلات",en:"Al-Mursalat"}]},
+  {ar:"عَمَّ",     surah:"النبأ",     ayat:"37",  pages:"23",  url:"https://quran.com/78/1",  surahs:[{n:78,ar:"النبأ",en:"An-Naba'"},{n:79,ar:"النازعات",en:"An-Nazi'at"},{n:80,ar:"عبس",en:"'Abasa"},{n:81,ar:"التكوير",en:"At-Takwir"},{n:82,ar:"الانفطار",en:"Al-Infitar"},{n:83,ar:"المطففين",en:"Al-Mutaffifin"},{n:84,ar:"الانشقاق",en:"Al-Inshiqaq"},{n:85,ar:"البروج",en:"Al-Buruj"},{n:86,ar:"الطارق",en:"At-Tariq"},{n:87,ar:"الأعلى",en:"Al-A'la"},{n:88,ar:"الغاشية",en:"Al-Ghashiyah"},{n:89,ar:"الفجر",en:"Al-Fajr"},{n:90,ar:"البلد",en:"Al-Balad"},{n:91,ar:"الشمس",en:"Ash-Shams"},{n:92,ar:"الليل",en:"Al-Layl"},{n:93,ar:"الضحى",en:"Ad-Duha"},{n:94,ar:"الشرح",en:"Ash-Sharh"},{n:95,ar:"التين",en:"At-Tin"},{n:96,ar:"العلق",en:"Al-'Alaq"},{n:97,ar:"القدر",en:"Al-Qadr"},{n:98,ar:"البينة",en:"Al-Bayyinah"},{n:99,ar:"الزلزلة",en:"Az-Zalzalah"},{n:100,ar:"العاديات",en:"Al-'Adiyat"},{n:101,ar:"القارعة",en:"Al-Qari'ah"},{n:102,ar:"التكاثر",en:"At-Takathur"},{n:103,ar:"العصر",en:"Al-'Asr"},{n:104,ar:"الهمزة",en:"Al-Humazah"},{n:105,ar:"الفيل",en:"Al-Fil"},{n:106,ar:"قريش",en:"Quraysh"},{n:107,ar:"الماعون",en:"Al-Ma'un"},{n:108,ar:"الكوثر",en:"Al-Kawthar"},{n:109,ar:"الكافرون",en:"Al-Kafirun"},{n:110,ar:"النصر",en:"An-Nasr"},{n:111,ar:"المسد",en:"Al-Masad"},{n:112,ar:"الإخلاص",en:"Al-Ikhlas"},{n:113,ar:"الفلق",en:"Al-Falaq"},{n:114,ar:"الناس",en:"An-Nas"}]},
+];
+
+const urduNums=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+const toU=n=>String(n).split('').map(d=>urduNums[+d]).join('');
+
+let currentUrl='';
+
+// Render sipara list
+const list=document.getElementById('siparaList');
+paras.forEach((p,i)=>{
+  const div=document.createElement('div');
+  div.className='sipara-item';
+  div.innerHTML=`
+    <div class="sipara-num">${toU(i+1)}</div>
+    <div class="sipara-info">
+      <div class="sipara-ar">${p.ar}</div>
+      <div class="sipara-ur">پارہ ${toU(i+1)} — ${p.surah} سے</div>
+    </div>
+    <span class="sipara-arrow">←</span>`;
+  div.onclick=()=>showDetail(i);
+  list.appendChild(div);
+});
+
+function showHome(){
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('detail').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+}
+function showDetail(idx){
+  const p=paras[idx];
+  document.getElementById('dAr').textContent=p.ar;
+  document.getElementById('dNum').textContent=`پارہ ${toU(idx+1)} — ۳۰ میں سے`;
+  document.getElementById('dSurah').textContent=p.surah;
+  document.getElementById('dAyat').textContent='~'+p.ayat;
+  document.getElementById('dPages').textContent=p.pages;
+  currentUrl=p.url;
+
+  const body=document.getElementById('detailBody');
+  body.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,0.35);margin-bottom:12px;">اس پارے کی سورتیں</p>';
+  p.surahs.forEach(s=>{
+    body.innerHTML+=`
+      <div class="surah-block">
+        <span class="surah-num-badge">سورۃ ${toU(s.n)}</span>
+        <div class="surah-name-ar">${s.ar}</div>
+        <div class="surah-name-en">${s.en}</div>
+      </div>`;
+  });
+
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('detail').classList.remove('hidden');
+}
+function openQuran(){window.open(currentUrl,'_blank');}
+</script>
+</body>
+</html>
